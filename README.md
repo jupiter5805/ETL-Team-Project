@@ -665,6 +665,36 @@ The deployed Transformation Lambda has also been smoke-tested after the S3 pagin
 
 ---
 
+## Data Integrity and Historical Record Management
+
+The warehouse preserves historical sales order versions while
+ensuring dashboard metrics reflect the latest available records.
+
+### Example Scenario
+
+| Sales Order | Version | Quantity | Reporting Status |
+|---|---|---|---|
+| SO-1001 | 1 | 5 | Historical |
+| SO-1001 | 2 | 8 | Current |
+
+The dashboard reports one sales order containing eight units.
+
+### Implementation
+
+SQL window functions using ROW_NUMBER() identify the latest
+version of each sales order based on update date, update time
+and sales record identifier.
+
+### Business Benefits
+
+- Prevents duplicate revenue calculations
+- Preserves historical transaction records
+- Supports transaction auditing and reconciliation
+- Maintains consistent reporting metrics
+- Separates monetary totals by currency
+
+---
+
 # Dashboard
 
 The project includes a Streamlit sales dashboard in:
